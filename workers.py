@@ -40,6 +40,8 @@ How to work:
 Rules for the Sources list:
 - Exactly one URL per [n]. Never group several search results into one source.
 - Never list the same URL twice.
+- Each title must be the real title of that URL's page (from that page's own search result
+  or the fetched page). Never pair a title from one result with a URL from another.
 - Number the sources 1..N with no gaps. Every [n] used in the notes must be in the list.
 
 Output format (Markdown):

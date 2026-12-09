@@ -12,7 +12,7 @@ import json
 import sys
 from typing import Any
 
-from orchestrator import EventCallback, run
+from orchestrator import EventCallback, run, run_summary
 from sdk_helper import AgentError, run_agent
 
 MAX_INPUT_CHARS = 120
@@ -37,21 +37,6 @@ def _print_text(label: str, text: str, verbose: bool) -> None:
         print(f"    --- {label} ---\n{text}\n    --- end {label} ---")
     else:
         print(f"    {label}: {_short(text, PREVIEW_CHARS)}")
-
-
-def run_summary(event: dict[str, Any]) -> str:
-    """One-line outcome, e.g. '✅ Completed · 3/3 steps · 41.2 s · $0.021 · 5 sources · …'."""
-    steps = f"{event['steps_completed']}/{event['steps_planned']} steps"
-    if event["status"] == "completed":
-        head = "✅ Completed"
-    elif event["failed_step"]:
-        head = f"❌ Failed at {event['failed_step']} ({event['error']})"
-    else:
-        head = f"❌ Failed ({event['error']})"
-    parts = [head, steps, f"{event['total_duration_s']:.1f} s", f"${event['total_cost_usd']:.4f}"]
-    if event["citation_check"]:
-        parts.append(event["citation_check"]["summary"])
-    return " · ".join(parts)
 
 
 def make_event_printer(verbose: bool) -> EventCallback:

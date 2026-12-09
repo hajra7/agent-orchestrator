@@ -4,6 +4,7 @@ Every Claude call in this project goes through `run_agent()`.
 """
 
 import os
+import sys
 from collections.abc import Callable
 from typing import Any
 
@@ -22,11 +23,25 @@ load_dotenv()  # puts ANTHROPIC_API_KEY and CLAUDE_MODEL into os.environ
 
 DEFAULT_MODEL = "claude-haiku-5-5"
 
+# Known, harmless CLI stderr messages we hide. Everything else is still shown.
+HIDDEN_STDERR = ("claude.ai connectors are disabled because ANTHROPIC_API_KEY",)
+
 ToolCallback = Callable[[str, dict[str, Any]], None]
 
 
 class AgentError(Exception):
     """Raised when an agent session ends with an error."""
+
+
+def model_name() -> str:
+    """The Claude model every session uses (CLAUDE_MODEL, or the default)."""
+    return os.getenv("CLAUDE_MODEL", DEFAULT_MODEL)
+
+
+def _forward_stderr(line: str) -> None:
+    """Print one stderr line from the CLI, unless it is a known harmless message."""
+    if not any(message in line for message in HIDDEN_STDERR):
+        print(line, file=sys.stderr, flush=True)
 
 
 def _build_options(system_prompt: str, tools: list[str], max_turns: int) -> ClaudeAgentOptions:
@@ -38,7 +53,8 @@ def _build_options(system_prompt: str, tools: list[str], max_turns: int) -> Clau
         setting_sources=[],
         permission_mode="dontAsk",
         max_turns=max_turns,
-        model=os.getenv("CLAUDE_MODEL", DEFAULT_MODEL),
+        model=model_name(),
+        stderr=_forward_stderr,
     )
 
 

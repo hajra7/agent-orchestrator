@@ -227,6 +227,24 @@ async def _execute(state: RunState, on_event: EventCallback, start: float) -> No
 
 # --- Run --------------------------------------------------------------------
 
+def run_summary(event: dict[str, Any]) -> str:
+    """One-line outcome from a run_done event, e.g. '✅ Completed · 3/3 steps · 41.2 s · …'.
+
+    Shared by the CLI and the Streamlit app.
+    """
+    steps = f"{event['steps_completed']}/{event['steps_planned']} steps"
+    if event["status"] == "completed":
+        head = "✅ Completed"
+    elif event["failed_step"]:
+        head = f"❌ Failed at {event['failed_step']} ({event['error']})"
+    else:
+        head = f"❌ Failed ({event['error']})"
+    parts = [head, steps, f"{event['total_duration_s']:.1f} s", f"${event['total_cost_usd']:.4f}"]
+    if event["citation_check"]:
+        parts.append(event["citation_check"]["summary"])
+    return " · ".join(parts)
+
+
 def _new_run_id() -> str:
     """A sortable, unique id such as 20261210-153012-ab12cd."""
     return f"{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}"
