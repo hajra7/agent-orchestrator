@@ -4,3 +4,4 @@ __pycache__/
 runs/
 PLAN.md
 CLAUDE.md
+.claude/

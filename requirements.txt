@@ -1,0 +1,3 @@
+claude-agent-sdk>=0.2.190
+streamlit
+python-dotenv
