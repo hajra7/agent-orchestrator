@@ -35,6 +35,12 @@ How to work:
 - Use WebSearch a few times with focused queries.
 - Use WebFetch on at most 2 pages: the most useful and trustworthy ones.
 - Only use information you actually found. Never invent sources or URLs.
+- If a page fails to load (404, error, timeout), do not list it and do not use facts from it.
+
+Rules for the Sources list:
+- Exactly one URL per [n]. Never group several search results into one source.
+- Never list the same URL twice.
+- Number the sources 1..N with no gaps. Every [n] used in the notes must be in the list.
 
 Output format (Markdown):
 - Short bullet-point notes with the key facts. Tag each fact with its source number, e.g. [1].
