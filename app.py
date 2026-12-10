@@ -173,8 +173,8 @@ def _next_item(active: dict[str, Any]) -> Event | None:
 
 def follow_run(active: dict[str, Any]) -> Run:
     """Show the run live in a status box until it finishes; return the finished run."""
+    pipeline = st.empty()  # above the box, so it is visible without a click
     with st.status("Starting…", expanded=True) as box:
-        pipeline = st.empty()
         for event in active["events"]:  # replay what happened before a rerun
             if line := event_line(event):
                 st.markdown(line)
@@ -184,7 +184,8 @@ def follow_run(active: dict[str, Any]) -> Run:
                 st.markdown(line)
             elapsed = time.monotonic() - active["started"]
             pipeline.markdown(pipeline_markdown(stages_from_events(active["events"])))
-            box.update(label=f"{live_label(active['events'])} · {elapsed:.0f} s")
+            # Re-send expanded=True: an update without it lets the box collapse.
+            box.update(label=f"{live_label(active['events'])} · {elapsed:.0f} s", expanded=True)
         run = active["result"]
         state = "complete" if run["status"] == "completed" else "error"
         box.update(label=run_summary(run["events"][-1]), state=state, expanded=False)
