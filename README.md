@@ -1,4 +1,4 @@
-# Research & Write Assistant — a local multi-agent orchestrator
+# Research & Write Assistant — a multi-agent orchestrator
 
 A local chat app that answers research questions with cited sources. A hand-written
 orchestrator plans each request, then runs three Claude Agent SDK workers in a fixed order
