@@ -140,7 +140,7 @@ A finished answer with its run summary and orchestration trace:
 flowchart TD
     Q["User question<br/>Chat UI (app.py) or CLI (cli.py)"]
 
-    subgraph ORCH["orchestrator.py (hand-written)"]
+    subgraph ORCH["orchestrator.py"]
         P["Planner"]
         R["1. Researcher<br/>WebSearch, WebFetch"]
         W["2. Writer<br/>no tools"]
