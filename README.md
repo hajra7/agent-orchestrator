@@ -134,29 +134,31 @@ A finished answer with its run summary and orchestration trace:
 
 ## Architecture
 
-```mermaid
 flowchart TD
-    UI["Chat UI<br/>app.py (Streamlit)"] -->|question| ORCH
-    CLI["CLI<br/>cli.py"] -->|question| ORCH
+    Q["User question<br/>Chat UI (app.py) or CLI (cli.py)"]
 
-    subgraph ORCH["orchestrator.run() — hand-written"]
-        direction TB
-        P["Planner<br/>planner.py"] -->|"chitchat"| DR["Direct reply<br/>(no workers)"]
-        P -->|"task: steps to run"| R["Step 1: Researcher<br/>WebSearch, WebFetch"]
-        R -->|notes + numbered sources| W["Step 2: Writer<br/>no tools"]
-        W -->|"draft with [n] citations"| V["Step 3: Reviewer<br/>no tools"]
-        V -->|final answer| C["Citation check<br/>(plain Python)"]
+    subgraph ORCH["orchestrator.py (hand-written)"]
+        P["Planner"]
+        R["1. Researcher<br/>WebSearch, WebFetch"]
+        W["2. Writer<br/>no tools"]
+        V["3. Reviewer<br/>no tools"]
+        C["Citation check<br/>plain Python"]
     end
 
-    ORCH -.->|"events"| UI
-    ORCH -.->|"events"| CLI
-    ORCH -->|"full state + events"| LOG[("runs/*.json<br/>run logs")]
+    D["Direct reply<br/>no workers"]
+    F["Final answer<br/>+ run summary + trace"]
+    L[("runs/*.json<br/>run log")]
 
-    P & R & W & V --> SDK["sdk_helper.run_agent()<br/>the only Claude Agent SDK caller"]
-    SDK --> API(["Claude API"])
-```
-
-Everything runs on one computer; only the Claude API is remote.
+    Q --> P
+    P -->|chitchat| D
+    P -->|task| R
+    R -->|notes + numbered sources| W
+    W -->|draft with citations| V
+    V --> C
+    C --> F
+    D --> F
+    ORCH -.->|live events| F
+    ORCH -.->|saved| L
 
 ## How the orchestration works
 
