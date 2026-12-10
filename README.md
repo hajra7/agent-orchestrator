@@ -142,10 +142,10 @@ flowchart TD
 
     subgraph ORCH["orchestrator.py"]
         P["Planner"]
-        R["1. Researcher<br/>WebSearch, WebFetch"]
-        W["2. Writer<br/>no tools"]
-        V["3. Reviewer<br/>no tools"]
-        C["Citation check<br/>plain Python"]
+        R["1. Researcher<br/>(tools: WebSearch, WebFetch)"]
+        W["2. Writer<br/>(no tools)"]
+        V["3. Reviewer<br/>(no tools)"]
+        C["Citation check"]
     end
 
     D["Direct reply<br/>no workers"]
