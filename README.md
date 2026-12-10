@@ -134,6 +134,9 @@ A finished answer with its run summary and orchestration trace:
 
 ## Architecture
 
+## Architecture
+
+```mermaid
 flowchart TD
     Q["User question<br/>Chat UI (app.py) or CLI (cli.py)"]
 
@@ -159,6 +162,7 @@ flowchart TD
     D --> F
     ORCH -.->|live events| F
     ORCH -.->|saved| L
+```
 
 ## How the orchestration works
 
